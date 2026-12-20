@@ -19,5 +19,9 @@
   "ntu-history/index.md": {
     "index.out.ipynb": "9209d764",
     "index-preview.html": "341d32ca"
+  },
+  "ntu-history/note.md": {
+    "note.out.ipynb": "139cfdf6",
+    "note-preview.html": "9b94a7f2"
   }
 }

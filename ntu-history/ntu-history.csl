@@ -187,56 +187,104 @@
   <citation>
     <layout delimiter="；">
       <choose>
-        <if variable="language">
+        <if position="ibid subsequent" match="any">
           <choose>
-            <if type="article-journal article-magazine article-newspaper chapter" match="any">
-              <choose>
-                <if type="article-newspaper">
-                  <group delimiter="，" suffix="。">
-                    <text macro="author-cjk"/>
-                    <text variable="title" prefix="〈" suffix="〉"/>
-                    <text variable="container-title" prefix="《" suffix="》"/>
-                    <date variable="issued">
-                      <date-part name="year" suffix="年"/>
-                      <date-part name="month" suffix="月" form="numeric"/>
-                      <date-part name="day" suffix="日"/>
-                    </date>
-                    <text variable="section" prefix="第" suffix="版"/>
-                    <text variable="page" prefix="第" suffix="頁"/>
-                  </group>
-                </if>
-                <else>
-                  <text macro="cjk-journal-citation"/>
-                </else>
-              </choose>
+            <if variable="language">
+              <group delimiter="，" suffix="。">
+                <text macro="author-cjk"/>
+                <choose>
+                  <if type="book" match="any">
+                    <text variable="title" form="short" prefix="《" suffix="》"/>
+                  </if>
+                  <else>
+                    <text variable="title" form="short" prefix="〈" suffix="〉"/>
+                  </else>
+                </choose>
+                <group delimiter="">
+                  <text value="頁"/>
+                  <choose>
+                    <if variable="locator"><text variable="locator"/></if>
+                    <else><text variable="page"/></else>
+                  </choose>
+                </group>
+              </group>
             </if>
-            <else-if type="webpage post-weblog" match="any">
-              <text macro="cjk-web-citation"/>
-            </else-if>
             <else>
-              <text macro="cjk-book-citation"/>
+              <group delimiter=", " suffix=".">
+                <text macro="author-en-note"/>
+                <choose>
+                  <if type="article-journal article-magazine chapter" match="any">
+                    <text variable="title" form="short" quotes="true"/>
+                  </if>
+                  <else>
+                    <text variable="title" form="short" font-style="italic"/>
+                  </else>
+                </choose>
+                <group delimiter="">
+                  <text value="pp. "/>
+                  <choose>
+                    <if variable="locator"><text variable="locator"/></if>
+                    <else><text variable="page"/></else>
+                  </choose>
+                </group>
+              </group>
             </else>
           </choose>
         </if>
         <else>
           <choose>
-            <if type="article-journal article-magazine chapter" match="any">
-              <text macro="en-journal-citation"/>
+            <if variable="language">
+              <choose>
+                <if type="article-journal article-magazine article-newspaper chapter" match="any">
+                  <choose>
+                    <if type="article-newspaper">
+                      <group delimiter="，" suffix="。">
+                        <text macro="author-cjk"/>
+                        <text variable="title" prefix="〈" suffix="〉"/>
+                        <text variable="container-title" prefix="《" suffix="》"/>
+                        <date variable="issued">
+                          <date-part name="year" suffix="年"/>
+                          <date-part name="month" suffix="月" form="numeric"/>
+                          <date-part name="day" suffix="日"/>
+                        </date>
+                        <text variable="section" prefix="第" suffix="版"/>
+                        <text variable="page" prefix="第" suffix="頁"/>
+                      </group>
+                    </if>
+                    <else>
+                      <text macro="cjk-journal-citation"/>
+                    </else>
+                  </choose>
+                </if>
+                <else-if type="webpage post-weblog" match="any">
+                  <text macro="cjk-web-citation"/>
+                </else-if>
+                <else>
+                  <text macro="cjk-book-citation"/>
+                </else>
+              </choose>
             </if>
-            <else-if type="webpage post-weblog" match="any">
-              <group delimiter=", " suffix=".">
-                <text macro="author-en-note"/>
-                <text variable="title" quotes="true"/>
-                <text variable="URL"/>
-                <date variable="accessed" prefix="accessed ">
-                  <date-part name="month" form="long"/>
-                  <date-part name="day" prefix=" "/>
-                  <date-part name="year" prefix=", "/>
-                </date>
-              </group>
-            </else-if>
             <else>
-              <text macro="en-book-citation"/>
+              <choose>
+                <if type="article-journal article-magazine chapter" match="any">
+                  <text macro="en-journal-citation"/>
+                </if>
+                <else-if type="webpage post-weblog" match="any">
+                  <group delimiter=", " suffix=".">
+                    <text macro="author-en-note"/>
+                    <text variable="title" quotes="true"/>
+                    <text variable="URL"/>
+                    <date variable="accessed" prefix="accessed ">
+                      <date-part name="month" form="long"/>
+                      <date-part name="day" prefix=" "/>
+                      <date-part name="year" prefix=", "/>
+                    </date>
+                  </group>
+                </else-if>
+                <else>
+                  <text macro="en-book-citation"/>
+                </else>
+              </choose>
             </else>
           </choose>
         </else>
