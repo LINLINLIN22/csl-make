@@ -9,7 +9,6 @@ format:
     comments:
       hypothesis: true
   docx: default
-  pdf: default
 
   # (other formats)
   # pdf: default
