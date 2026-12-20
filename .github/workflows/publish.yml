@@ -1,19 +1,20 @@
 
-on:
-  workflow_dispatch:
-  push:
-    branches: main
+name: Quarto Manuscript Publish
 
-name: Quarto Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  build-deploy:
+  publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
 
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Quarto
