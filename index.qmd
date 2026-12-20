@@ -1,0 +1,33 @@
+---
+title: "CSL 收集"
+authors:
+  - name: Paper Fish
+    affiliation: A normal person
+    roles: writing
+    corresponding: true
+
+---
+
+## 簡介
+
+這裡蒐集我請 AI  Agent 製作的 CSL 檔案格式使用說明。
+
+## 什麼是 csl
+
+CSL（Citation Style Language）檔案是一種用來定義「學術論文引用格式」的設定檔，副檔名通常是 `.csl`結尾。核心功能為告訴文獻/管理軟體(如Zotero)，如何將參考文獻及文內引用自動排版成指定格式。
+
+CSL 的優點是，它是一種跨軟體的引用格式標準。只要軟體支援 CSL，就有機會直接使用 `.csl` 檔案，就不必重新製作引用格式。常見支援軟體有 Zotero、Microsoft Word、Google Docs、LibreOffice Writer 、Latex等等。
+
+CSL 的缺點是，它也是一種 XML 檔案格式，對不熟悉程式的人較難理解運作。不過在 AI Agent 的幫助下，不熟悉的人也可以輕鬆撰寫。
+
+## 本文收集的 CSL限制
+
+本文收集的 CSL 主要用在 Quarto 網頁渲染參考文獻上，不怎麼使用引用文獻的功能。因此這部分的功能可能不夠完善，特此告知。
+
+
+
+
+
+
+
+
