@@ -1,5 +1,6 @@
 ---
 title: "《臺大歷史學報》撰稿格式"
+date: "2026-12-25"
 bibliography: ref.bib
 csl: ntu-history.csl
 nocite: |

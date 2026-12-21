@@ -1,18 +1,51 @@
 {
   "new-history/index.md": {
-    "index.out.ipynb": "bb7b6bdd",
-    "index-preview.html": "5fcb00a6"
+    "index.out.ipynb": "b742b6ac",
+    "index-preview.html": "bd4d973d"
   },
   "ntu-history/index.md": {
-    "index.out.ipynb": "d20ffe50",
-    "index-preview.html": "f40b0ea6"
+    "index.out.ipynb": "508bef0e",
+    "index-preview.html": "cd874ca7"
   },
   "tw-history-research/index.md": {
-    "index.out.ipynb": "733239e7",
-    "index-preview.html": "13141abf"
+    "index.out.ipynb": "b6ca3bf2",
+    "index-preview.html": "ff43ab23"
   },
   "index.qmd": {
-    "index.html": "5ccb5f75",
-    "index.docx": "fdbdeb69"
+    "index.html": "7757d968",
+    "index.docx": "3e98f455"
+  },
+  "docs/new-history/index.md": {
+    "index.out.ipynb": "b04da7de",
+    "index-preview.html": "443ec280"
+  },
+  "docs/ntu-history/index.md": {
+    "index.out.ipynb": "13a6922e",
+    "index-preview.html": "2a9f15f3"
+  },
+  "docs/tw-history-research/index.md": {
+    "index.out.ipynb": "a357b93e",
+    "index-preview.html": "d7313fa1"
+  },
+  "docs/docs/new-history/index.md": {
+    "index.out.ipynb": "2c8031ca",
+    "index-preview.html": "8e7adc6b"
+  },
+  "docs/docs/ntu-history/index.md": {
+    "index.out.ipynb": "72db16ef",
+    "index-preview.html": "97d187a8"
+  },
+  "docs/docs/tw-history-research/index.md": {
+    "index.out.ipynb": "c8052702",
+    "index-preview.html": "49261731"
+  },
+  "docs/docs/docs/new-history/index.md": {
+    "index-preview.html": "9285a622"
+  },
+  "docs/docs/docs/ntu-history/index.md": {
+    "index-preview.html": "e2160579"
+  },
+  "docs/docs/docs/tw-history-research/index.md": {
+    "index-preview.html": "8bd9f8d2"
   }
 }

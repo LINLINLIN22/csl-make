@@ -1,5 +1,6 @@
 ---
 title: "《新史學》撰稿格式"
+date: "2026-12-25"
 bibliography: ref.bib
 csl: new-history.csl
 nocite: |
@@ -11,7 +12,17 @@ nocite: |
 
 參考 2025 年 9 月修訂版本，未考慮所有字型。
 
-效果
+## 內文引用測試
+
+中日文專書例：杜維運討論清代史學可參考 [@du1984qingdai, 38-45]。影印古籍例：王鳴盛《十七史商榷》可參考 [@wang1972shiqi, 卷 12，頁 1。]。叢書古籍例：袁甫《蒙齋集》可參考 [@yuan1983mengzhai, 卷 5，〈論史宅之奏〉，頁 11a。]。
+
+中日韓文期刊論文例：黃一農的文章可參考 [@huang2003zhongguo, 157-158]；田中太郎的專書可參考 [@tanaka2020nihon, 25-26]。
+
+西文專書例：[@smith2021history, 102-103]。西文期刊論文例：[@johnson2022data, 45-46]。
+
+報紙資料例：[@huazi1920aighu, 4]。
+
+中文網站資料例：[@zhang2012yuanmingyuan]；英文網站資料例：[@nypl2008history]。
 
 ::: {#refs}
 

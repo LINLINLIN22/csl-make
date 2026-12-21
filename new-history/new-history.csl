@@ -136,7 +136,7 @@
     <layout delimiter="；">
       <choose>
         <if type="book" variable="language">
-          <group delimiter="" suffix="。">
+          <group delimiter="">
             <text macro="author-cjk" suffix="，"/>
             <text variable="title" prefix="《" suffix="》"/>
             <group prefix="(" suffix=")" delimiter="，">
@@ -146,9 +146,17 @@
               <text variable="edition"/>
               <text variable="note"/>
             </group>
-            <text variable="volume" prefix="，卷 "/>
-            <text variable="section" prefix="，〈" suffix="〉"/>
-            <text variable="locator" prefix="，頁 "/>
+            <choose>
+              <if variable="note">
+                <text variable="locator" prefix="，"/>
+              </if>
+              <else>
+                <text variable="volume" prefix="，卷 "/>
+                <text variable="section" prefix="，〈" suffix="〉"/>
+                <text variable="locator" prefix="，頁 "/>
+                <text value="。"/>
+              </else>
+            </choose>
           </group>
         </if>
         <else-if type="book">
@@ -168,7 +176,7 @@
           </group>
         </else-if>
         <else-if type="chapter" variable="language">
-          <group delimiter="" suffix="。">
+          <group delimiter="">
             <text macro="author-cjk" suffix="，"/>
             <text variable="title" prefix="《" suffix="》"/>
             <group prefix="(" suffix=")" delimiter="，">
@@ -181,7 +189,7 @@
               <text macro="year-cjk"/>
               <text variable="note"/>
             </group>
-            <text variable="locator" prefix="，頁 "/>
+            <text variable="locator"/>
           </group>
         </else-if>
         <else-if type="article-journal chapter" match="any">
