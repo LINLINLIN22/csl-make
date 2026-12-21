@@ -19,6 +19,41 @@
         margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
         vertical-align: middle;
       }
+      /* CSS for syntax highlighting */
+      html { -webkit-text-size-adjust: 100%; }
+      pre > code.sourceCode { white-space: pre; position: relative; }
+      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+      pre > code.sourceCode > span:empty { height: 1.2em; }
+      .sourceCode { overflow: visible; }
+      code.sourceCode > span { color: inherit; text-decoration: inherit; }
+      div.sourceCode { margin: 1em 0; }
+      pre.sourceCode { margin: 0; }
+      @media screen {
+      div.sourceCode { overflow: auto; }
+      }
+      @media print {
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+      }
+      pre.numberSource code
+        { counter-reset: source-line 0; }
+      pre.numberSource code > span
+        { position: relative; left: -4em; counter-increment: source-line; }
+      pre.numberSource code > span > a:first-child::before
+        { content: counter(source-line);
+          position: relative; left: -1em; text-align: right; vertical-align: baseline;
+          border: none; display: inline-block;
+          -webkit-touch-callout: none; -webkit-user-select: none;
+          -khtml-user-select: none; -moz-user-select: none;
+          -ms-user-select: none; user-select: none;
+          padding: 0 4px; width: 4em;
+        }
+      pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+      div.sourceCode
+        {   }
+      @media screen {
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+      }
       /* CSS for citations */
       div.csl-bib-body { }
       div.csl-entry {
@@ -194,6 +229,20 @@
   <ul class="collapse">
   <li><a href="#引用結果" id="toc-引用結果" class="nav-link" data-scroll-target="#引用結果">引用結果</a></li>
   </ul></li>
+  <li><a href="#臺灣史研究.bib-新增與維護說明" id="toc-臺灣史研究.bib-新增與維護說明" class="nav-link" data-scroll-target="#臺灣史研究.bib-新增與維護說明">《臺灣史研究》<code>.bib</code> 新增與維護說明</a>
+  <ul class="collapse">
+  <li><a href="#基本規則" id="toc-基本規則" class="nav-link" data-scroll-target="#基本規則">1. 基本規則</a></li>
+  <li><a href="#史料" id="toc-史料" class="nav-link" data-scroll-target="#史料">2. 史料</a>
+  <ul class="collapse">
+  <li><a href="#檔案與資料庫" id="toc-檔案與資料庫" class="nav-link" data-scroll-target="#檔案與資料庫">檔案與資料庫</a></li>
+  <li><a href="#未刊稿與口述歷史" id="toc-未刊稿與口述歷史" class="nav-link" data-scroll-target="#未刊稿與口述歷史">未刊稿與口述歷史</a></li>
+  <li><a href="#研究報告" id="toc-研究報告" class="nav-link" data-scroll-target="#研究報告">研究報告</a></li>
+  </ul></li>
+  <li><a href="#報紙期刊論文與論文著作集" id="toc-報紙期刊論文與論文著作集" class="nav-link" data-scroll-target="#報紙期刊論文與論文著作集">3. 報紙、期刊論文與論文著作集</a></li>
+  <li><a href="#專著學位論文與西文資料" id="toc-專著學位論文與西文資料" class="nav-link" data-scroll-target="#專著學位論文與西文資料">4. 專著、學位論文與西文資料</a></li>
+  <li><a href="#網路資料" id="toc-網路資料" class="nav-link" data-scroll-target="#網路資料">5. 網路資料</a></li>
+  <li><a href="#維護與測試清單" id="toc-維護與測試清單" class="nav-link" data-scroll-target="#維護與測試清單">6. 維護與測試清單</a></li>
+  </ul></li>
   </ul>
 </nav>
 </div>
@@ -256,6 +305,200 @@ Liu, Shi-yung. 2000. <span>“Medical reform in colonial taiwan.”</span> Ph.D.
 王明國口述，2023，《魚苗商人王明國先生口述訪談》，薛月順、曾品滄訪問紀錄，2023年11月21日於王家。
 </div>
 </div>
+</section>
+</section>
+<section id="臺灣史研究.bib-新增與維護說明" class="level1">
+<h1>《臺灣史研究》<code>.bib</code> 新增與維護說明</h1>
+<p>本文說明同資料夾中的 <a href="./tw-history-research.csl">tw-history-research.csl</a>、<a href="./ref.bib">ref.bib</a> 與本檔案。新增文獻時，先確認稿約要求的文獻類別，再選擇最接近的 BibTeX 類型及欄位。</p>
+<section id="基本規則" class="level2">
+<h2 class="anchored" data-anchor-id="基本規則">1. 基本規則</h2>
+<ul>
+<li>每筆資料須有唯一且穩定的 citation key，例如 <code>wang1985-irrigation</code>。</li>
+<li>Markdown 正文使用 <code>[@citation-key]</code>；引用特定頁碼時使用 <code>[@citation-key, 107]</code>。</li>
+<li>中、日文資料通常填入 <code>langid = {zh-TW}</code> 或 <code>langid = {ja}</code>，以便 CSL 選用中文／中日文格式；西文資料一般不填 <code>langid</code>。</li>
+<li>機構作者請用雙層大括號，例如 <code>author = {{中央研究院臺灣史研究所}}</code>。</li>
+<li>多人作者以 <code>and</code> 分隔；編者、譯者、訪問者與口述者應依原始資料保留，不要混合填入 <code>author</code>。</li>
+<li>切勿臆測出版地、卷期、頁碼、日期或典藏識別號，應以原刊、目錄或館藏紀錄核對。</li>
+</ul>
+<p>常用欄位如下：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>欄位</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>author</code>／<code>editor</code>／<code>translator</code></td>
+<td>作者／編者／譯者</td>
+</tr>
+<tr class="even">
+<td><code>title</code>／<code>booktitle</code>／<code>journaltitle</code></td>
+<td>標題／論文集名／期刊名</td>
+</tr>
+<tr class="odd">
+<td><code>address</code>／<code>publisher</code>／<code>institution</code></td>
+<td>出版地／出版者／機構</td>
+</tr>
+<tr class="even">
+<td><code>year</code>／<code>date</code></td>
+<td>年份／完整日期</td>
+</tr>
+<tr class="odd">
+<td><code>volume</code>／<code>number</code>／<code>pages</code></td>
+<td>卷／期／頁碼</td>
+</tr>
+<tr class="even">
+<td><code>url</code>／<code>urldate</code></td>
+<td>網址／下載日期</td>
+</tr>
+<tr class="odd">
+<td><code>note</code>／<code>type</code>／<code>genre</code></td>
+<td>版本、典藏、未出版或論文類型說明</td>
+</tr>
+<tr class="even">
+<td><code>langid</code></td>
+<td>中日韓文等語言；本樣式以此切換中文／西文分支</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="史料" class="level2">
+<h2 class="anchored" data-anchor-id="史料">2. 史料</h2>
+<p>稿約將檔案、原典、資料庫、未刊稿、研究報告、口述歷史及報紙列入史料。BibTeX 沒有完全對應所有種類時，應選用最接近的類型並在 <code>title</code>、<code>note</code> 或自訂欄位保留必要資訊。</p>
+<section id="檔案與資料庫" class="level3">
+<h3 class="anchored" data-anchor-id="檔案與資料庫">檔案與資料庫</h3>
+<p>檔案可用 <code>@misc</code>；識別號、館藏機構及典藏位置宜集中於 <code>note</code>：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">changlong</span>-<span class="ot">taiyi</span>-<span class="ot">1850</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {長崎泰益號文書},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {識別號：T1001_02_07_044。臺北：中央研究院臺灣史研究所檔案館藏},</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span> = {zh-TW}</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>資料庫可用 <code>@misc</code> 或 <code>@database</code>（需確認 Pandoc／CSL 能正確轉換）。機構、資料庫名稱、網址及下載日期至少不可省略：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">ith</span>-<span class="ot">staff</span>-<span class="ot">database</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {{中央研究院臺灣史研究所}},</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {臺灣總督府職員錄系統資料庫},</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://who.ith.sinica.edu.tw/},</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">urldate</span> = {2025-08-29},</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span> = {zh-TW}</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="未刊稿與口述歷史" class="level3">
+<h3 class="anchored" data-anchor-id="未刊稿與口述歷史">未刊稿與口述歷史</h3>
+<p>未刊稿可用 <code>@unpublished</code>；口述、訪問紀錄與訪談日期可用 <code>@misc</code>，並於 <code>note</code> 明確區分口述者、訪問者、地點與紀錄形式：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">@unpublished</span>{<span class="ot">linbian</span>-<span class="ot">fishpond</span>-<span class="ot">1951</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {1951年屏東林邊安豐魚塭總簿},</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {筆者收藏（未出版資料）},</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {1951},</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span> = {zh-TW}</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">wang</span>-<span class="ot">oral</span>-<span class="ot">history</span>-<span class="ot">2023</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {王明國口述},</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {魚苗商人王明國先生口述訪談},</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {薛月順、曾品滄訪問紀錄，2023年11月21日於王家},</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {2023},</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span> = {zh-TW}</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>若口述者不是資料的主要作者，或需同時保留口述者、訪問者與整理者，建議在 <code>author</code>、<code>note</code> 及相關自訂欄位中分工記錄，避免把多種角色全部塞入 <code>author</code>。</p>
+</section>
+<section id="研究報告" class="level3">
+<h3 class="anchored" data-anchor-id="研究報告">研究報告</h3>
+<p>研究報告可用 <code>@report</code>，機構放 <code>institution</code>，出版地放 <code>address</code>：</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">@report</span>{<span class="ot">xu2008</span>-<span class="ot">leftwing</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {許雪姬},</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {日治時期臺灣左翼人士與戰後政治案件的關聯：白色恐怖中的左翼人士及其思想},</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">institution</span> = {財團法人戒嚴時期不當叛亂暨匪諜審判案件補償基金會},</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span> = {臺北},</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {2008},</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span> = {zh-TW}</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+</section>
+<section id="報紙期刊論文與論文著作集" class="level2">
+<h2 class="anchored" data-anchor-id="報紙期刊論文與論文著作集">3. 報紙、期刊論文與論文著作集</h2>
+<p>報紙使用 <code>@newsarticle</code>；版次放 <code>section</code>，頁碼放 <code>pages</code>。若環境不支援此類型，可改用 <code>@article</code> 加 <code>note = {報紙}</code>，但需先確認 CSL 類型轉換。</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">@newsarticle{taiwan-daily-news-1909,</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">  title = {臺北市街改正之議},</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">  journal = {臺灣日日新報},</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">  year = {1909},</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">  month = {3},</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">  day = {12},</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">  section = {3},</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">  pages = {2},</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">  langid = {zh-TW}</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>期刊論文使用 <code>@article</code>；期刊名可用 <code>journaltitle</code>，卷期分別放 <code>volume</code>、<code>number</code>：</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">@article</span>{<span class="ot">wang1985</span>-<span class="ot">irrigation</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {王世慶},</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {從清代臺灣農田水利的開發看農村社會的關係},</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">journaltitle</span> = {臺灣文獻},</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span> = {南投},</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">volume</span> = {36},</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">number</span> = {2},</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">pages</span> = {107-150},</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {1985},</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span> = {zh-TW}</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>收於論文集的篇章使用 <code>@incollection</code>；論文集編者放 <code>editor</code>，論文集名放 <code>booktitle</code>：</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">@incollection</span>{<span class="ot">matsuda1992</span>-<span class="ot">irrigation</span>,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {松田吉郎},</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {臺灣の水利事業と一田兩主制},</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">editor</span> = {陳秋坤 and 許雪姬},</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">booktitle</span> = {臺灣歷史上的土地問題},</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">pages</span> = {105-138},</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span> = {臺北},</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {中央研究院臺灣史田野研究室},</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {1992},</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span> = {ja}</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="專著學位論文與西文資料" class="level2">
+<h2 class="anchored" data-anchor-id="專著學位論文與西文資料">4. 專著、學位論文與西文資料</h2>
+<p>一般專著使用 <code>@book</code>；古籍、叢書及影印本可在 <code>edition</code>、<code>series</code> 或 <code>note</code> 保留版本、原刊年或叢刊資訊。</p>
+<p>西文專書不填 <code>langid</code>，作者姓氏建議採 <code>Family, Given</code>：</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">@book</span>{<span class="ot">shepherd1993</span>-<span class="ot">statecraft</span>,</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Shepherd, John R.},</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {Statecraft and Political Economy on the Taiwan Frontier, 1600-1800},</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span> = {Stanford},</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {Stanford University Press},</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {1993}</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>學位論文使用 <code>@thesis</code>；學位類型放 <code>type</code>，授予機構放 <code>institution</code>：</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">@thesis</span>{<span class="ot">liu1991</span>-<span class="ot">economic</span>-<span class="ot">policy</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {劉士永},</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {光復初期臺灣經濟政策的檢討（1945-1952）},</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">institution</span> = {國立臺灣大學歷史學研究所},</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">type</span> = {碩士論文},</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span> = {臺北},</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {1991},</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span> = {zh-TW}</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>西文期刊論文、論文集及專著的欄位與中文／日文相同；中、日、西文資料應在書目中分開排列並依稿約排序。</p>
+</section>
+<section id="網路資料" class="level2">
+<h2 class="anchored" data-anchor-id="網路資料">5. 網路資料</h2>
+<p>網路資料使用 <code>@online</code>；保留實際可驗證的網址及擷取日期。若平台會變動或頁面為即時更新，可補充標題、發佈日期與存取日期。</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="va">@online</span>{<span class="ot">hu2025</span>-<span class="ot">sakura</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {胡蓬生},</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {你的櫻花鉤吻鮭正在直播！雪管處推即時影像、可以隨時觀看「國寶魚實境秀」},</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://ubrand.udn.com/ubrand/story/123659/8693396},</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">date</span> = {2025-04-25},</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">urldate</span> = {2025-06-09},</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span> = {zh-TW}</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="維護與測試清單" class="level2">
+<h2 class="anchored" data-anchor-id="維護與測試清單">6. 維護與測試清單</h2>
+<ol type="1">
+<li>新增或修改 citation key 後，檢查正文與 <code>.bib</code> 是否一致且無重複 key。</li>
+<li>修改語言、文獻類型或欄位後，確認 Pandoc 對 CSL 類型與欄位的轉換。</li>
+<li>核對作者／編者角色、出版地、出版者、年份、卷期、頁碼與網址。</li>
+<li>報紙版次不要與期刊卷期混用；檔案、資料庫、未刊稿與口述史料應保留典藏或訪問資訊。</li>
+<li>修訂 CSL 後重跑本頁，至少檢查首次註釋、再次引用、書目、中文標點、英文格式及網路資料。</li>
+<li>若某 BibTeX 類型在預覽中未得到預期格式，應先確認 Pandoc 轉出的 CSL 類型，再調整 <code>.bib</code> 欄位或 <a href="./tw-history-research.csl">tw-history-research.csl</a>，不要只以註解或人工字串補救。</li>
+</ol>
 </section>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
