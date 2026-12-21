@@ -1,27 +1,17 @@
 {
-  "index.qmd": {
-    "index.html": "dbfdcf6d",
-    "index.docx": "93be0155",
-    "index.tex": "91feeb8f"
-  },
-  "csl-make/index.md": {
-    "index.out.ipynb": "2cd09ba6",
-    "index-preview.html": "c0dc311a"
-  },
-  "csl-make/TEST.md": {
-    "TEST.out.ipynb": "efbbb36a",
-    "TEST-preview.html": "05c9a732"
-  },
   "new-history/index.md": {
-    "index.out.ipynb": "ca3cd028",
-    "index-preview.html": "e7368ff2"
+    "index.out.ipynb": "bb7b6bdd",
+    "index-preview.html": "5fcb00a6"
   },
   "ntu-history/index.md": {
-    "index.out.ipynb": "9209d764",
-    "index-preview.html": "341d32ca"
+    "index.out.ipynb": "d20ffe50",
+    "index-preview.html": "f40b0ea6"
   },
-  "ntu-history/note.md": {
-    "note.out.ipynb": "139cfdf6",
-    "note-preview.html": "9b94a7f2"
+  "tw-history-research/index.md": {
+    "index.out.ipynb": "733239e7",
+    "index-preview.html": "13141abf"
+  },
+  "index.qmd": {
+    "index.html": "5ccb5f75"
   }
 }

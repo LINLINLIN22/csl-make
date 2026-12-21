@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="note" default-locale="zh-TW">
+  <info>
+    <title>臺灣史研究</title>
+    <title-short>臺灣史研究</title-short>
+    <id>http://example.com/styles/taiwan-historical-research</id>
+    <link href="http://example.com/styles/taiwan-historical-research" rel="self"/>
+    <category citation-format="note"/>
+    <category field="history"/>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <summary>《臺灣史研究》稿約格式：中文註釋採首次完整、再次簡化，英文參照 Chicago；書目分史料、論文、專著、學位論文及網路資料。</summary>
+  </info>
+
+  <macro name="author-cjk">
+    <names variable="author">
+      <name delimiter="、" delimiter-precedes-et-al="never"/>
+      <substitute><names variable="editor"/><names variable="translator"/></substitute>
+    </names>
+  </macro>
+  <macro name="author-cjk-bib">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator="" delimiter="、"/>
+      <substitute><names variable="editor"/><names variable="translator"/></substitute>
+    </names>
+  </macro>
+  <macro name="author-en">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="always"/>
+      <substitute><names variable="editor"/><names variable="translator"/></substitute>
+    </names>
+  </macro>
+  <macro name="author-en-bib">
+    <names variable="author">
+      <name name-as-sort-order="first" sort-separator=", " and="text" delimiter=", " delimiter-precedes-last="always"/>
+      <substitute><names variable="editor"/><names variable="translator"/></substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="cjk-publisher">
+    <group delimiter="：">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+  <macro name="accessed-cjk">
+    <date variable="accessed" prefix="下載日期：">
+      <date-part name="year" suffix="年"/>
+      <date-part name="month" suffix="月" form="numeric"/>
+      <date-part name="day" suffix="日"/>
+    </date>
+  </macro>
+  <macro name="issued-cjk-long">
+    <date variable="issued">
+      <date-part name="year" suffix="年"/>
+      <date-part name="month" prefix="" suffix="月" form="numeric"/>
+      <date-part name="day" prefix="" suffix="日"/>
+    </date>
+  </macro>
+
+  <macro name="cjk-book-citation">
+    <group delimiter="，" suffix="。">
+      <text macro="author-cjk"/>
+      <group delimiter="">
+        <text variable="title" prefix="《" suffix="》"/>
+        <group prefix="（" suffix="）" delimiter="：">
+          <choose>
+            <if variable="publisher-place"><text variable="publisher-place"/></if>
+            <else><text value="出版地不詳"/></else>
+          </choose>
+          <group delimiter="，">
+            <text variable="publisher"/>
+            <text macro="year"/>
+          </group>
+        </group>
+      </group>
+      <group delimiter="">
+        <text value="頁"/>
+        <choose><if variable="locator"><text variable="locator"/></if><else><text variable="page"/></else></choose>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="cjk-journal-citation">
+    <group delimiter="" suffix="。">
+      <text macro="author-cjk" suffix="，"/>
+      <text variable="title" prefix="〈" suffix="〉，"/>
+      <text variable="container-title" prefix="《" suffix="》"/>
+      <text variable="publisher-place" prefix="（" suffix="）"/>
+      <text variable="volume" prefix=" " suffix=":"/>
+      <text variable="issue"/>
+      <text macro="year" prefix="（" suffix="）"/>
+      <text value="，頁"/>
+      <choose><if variable="locator"><text variable="locator"/></if><else><text variable="page"/></else></choose>
+    </group>
+  </macro>
+
+  <macro name="cjk-chapter-citation">
+    <group delimiter="，" suffix="。">
+      <text macro="author-cjk"/>
+      <text variable="title" prefix="〈" suffix="〉"/>
+      <group delimiter="，">
+        <group delimiter=""><text value="收於"/><names variable="editor"><name delimiter="、"/></names><text value="主編"/></group>
+        <text variable="container-title" prefix="《" suffix="》"/>
+      </group>
+      <group delimiter="" prefix="（" suffix="）">
+        <text variable="publisher-place" suffix="："/><text variable="publisher" suffix="，"/><text macro="year"/>
+      </group>
+      <group delimiter=""><text value="頁"/><choose><if variable="locator"><text variable="locator"/></if><else><text variable="page"/></else></choose></group>
+    </group>
+  </macro>
+
+  <citation>
+    <layout delimiter="；">
+      <choose>
+        <if position="ibid subsequent" match="any">
+          <choose>
+            <if variable="language">
+              <group delimiter="，" suffix="。">
+                <text macro="author-cjk"/>
+                <choose><if type="book"><text variable="title" form="short" prefix="《" suffix="》"/></if><else><text variable="title" form="short" prefix="〈" suffix="〉"/></else></choose>
+                <group delimiter=""><text value="頁"/><choose><if variable="locator"><text variable="locator"/></if><else><text variable="page"/></else></choose></group>
+              </group>
+            </if>
+            <else>
+              <group delimiter=", " suffix=".">
+                <text macro="author-en"/>
+                <choose><if type="article-journal article-newspaper chapter" match="any"><text variable="title" form="short" quotes="true"/></if><else><text variable="title" form="short" font-style="italic"/></else></choose>
+                <group delimiter=""><text value="p. "/><choose><if variable="locator"><text variable="locator"/></if><else><text variable="page"/></else></choose></group>
+              </group>
+            </else>
+          </choose>
+        </if>
+        <else>
+          <choose>
+            <if variable="language">
+              <choose>
+                <if type="article-newspaper">
+                  <group delimiter="，" suffix="。">
+                    <choose><if variable="author"><text macro="author-cjk"/></if><else><text variable="title" prefix="〈" suffix="〉"/></else></choose>
+                    <text variable="container-title" prefix="《" suffix="》"/>
+                    <text macro="issued-cjk-long"/>
+                    <text variable="section" prefix="第" suffix="版"/>
+                    <text variable="page" prefix="第" suffix="頁"/>
+                  </group>
+                </if>
+                <else-if type="webpage post-weblog" match="any">
+                  <group delimiter="，" suffix="。">
+                    <text macro="author-cjk"/>
+                    <text variable="title" prefix="〈" suffix="〉"/>
+                    <text macro="year" prefix="（" suffix="）"/>
+                    <text variable="URL" prefix="網址："/>
+                    <text macro="accessed-cjk"/>
+                  </group>
+                </else-if>
+                <else-if type="chapter">
+                  <text macro="cjk-chapter-citation"/>
+                </else-if>
+                <else-if type="article-journal article-magazine" match="any">
+                  <text macro="cjk-journal-citation"/>
+                </else-if>
+                <else>
+                  <text macro="cjk-book-citation"/>
+                </else>
+              </choose>
+            </if>
+            <else>
+              <choose>
+                <if type="chapter">
+                  <group delimiter=", " suffix=".">
+                    <text macro="author-en"/>
+                    <text variable="title" quotes="true"/>
+                    <group delimiter=""><text value="In "/><names variable="editor"><name and="text" delimiter=", "/></names><text value=", ed., "/><text variable="container-title" font-style="italic"/><text variable="publisher-place" prefix=" (" suffix=": "/><text variable="publisher" suffix=", "/><text macro="year" suffix=")"/></group>
+                    <text variable="page" prefix="pp. "/>
+                  </group>
+                </if>
+                <else-if type="article-journal article-magazine" match="any">
+                  <group delimiter=", " suffix=".">
+                    <text macro="author-en"/>
+                    <text variable="title" quotes="true"/>
+                    <group delimiter=""><text variable="container-title" font-style="italic"/> <text variable="volume"/><text variable="issue" prefix=":"/><text macro="year" prefix=" (" suffix=")"/></group>
+                    <text variable="page" prefix="pp. "/>
+                  </group>
+                </else-if>
+                <else-if type="webpage post-weblog" match="any">
+                  <group delimiter=", " suffix=".">
+                    <text macro="author-en"/>
+                    <text variable="title" quotes="true"/>
+                    <text variable="URL"/>
+                    <date variable="accessed" prefix="accessed "><date-part name="month" suffix=" "/><date-part name="day" suffix=", "/><date-part name="year"/></date>
+                  </group>
+                </else-if>
+                <else>
+                  <group delimiter=", " suffix=".">
+                    <text macro="author-en"/>
+                    <text variable="title" font-style="italic"/>
+                    <group delimiter="" prefix=" (" suffix=")">
+                      <text variable="publisher-place" suffix=": "/><text variable="publisher" suffix=", "/><text macro="year"/>
+                    </group>
+                    <text variable="locator" prefix="p. "/>
+                  </group>
+                </else>
+              </choose>
+            </else>
+          </choose>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+
+  <bibliography hanging-indent="true">
+    <sort>
+      <key variable="type"/>
+      <key variable="language"/>
+      <key macro="author-cjk-bib"/>
+      <key variable="issued"/>
+      <key variable="title"/>
+    </sort>
+    <layout>
+      <choose>
+        <if variable="language">
+          <choose>
+            <if type="article-journal article-magazine" match="any">
+              <group delimiter=" " suffix="。">
+                <text macro="author-cjk-bib"/>
+                <text macro="year" suffix="　"/>
+                <text variable="title" prefix="〈" suffix="〉"/>
+                <text variable="container-title" prefix="《" suffix="》"/>
+                <text variable="publisher-place" prefix="（" suffix="）"/>
+                <group delimiter=""><text variable="volume"/><text value="("/><text variable="issue"/><text value="): "/><text variable="page"/></group>
+              </group>
+            </if>
+            <else-if type="chapter">
+              <group delimiter="，" suffix="。">
+                <text macro="author-cjk-bib"/>
+                <text macro="year"/>
+                <text variable="title" prefix="〈" suffix="〉"/>
+                <group delimiter=""><text value="收於"/><names variable="editor"><name delimiter="、"/></names><text value="主編"/></group>
+                <text variable="container-title" prefix="《" suffix="》"/>
+                <text variable="page" prefix="頁"/>
+                <text macro="cjk-publisher"/>
+              </group>
+            </else-if>
+            <else-if type="article-newspaper">
+              <group delimiter="，" suffix="。">
+                <text variable="container-title" prefix="《" suffix="》"/>
+                <text macro="issued-cjk-long"/>
+                <text variable="section" prefix="第" suffix="版"/>
+                <text variable="page" prefix="頁"/>
+              </group>
+            </else-if>
+            <else-if type="webpage post-weblog" match="any">
+              <group delimiter="，" suffix="。">
+                <text macro="author-cjk-bib"/>
+                <text variable="title" prefix="〈" suffix="〉"/>
+                <text macro="year" prefix="（" suffix="）"/>
+                <text variable="URL" prefix="網址："/>
+                <text macro="accessed-cjk"/>
+              </group>
+            </else-if>
+            <else-if type="thesis">
+              <group delimiter="，" suffix="。">
+                <text macro="author-cjk-bib"/>
+                <text macro="year"/>
+                <text variable="title" prefix="〈" suffix="〉"/>
+                <group delimiter="："><text variable="publisher-place"/><text variable="publisher"/></group>
+                <text variable="genre"/>
+              </group>
+            </else-if>
+            <else>
+              <group delimiter="，" suffix="。">
+                <text macro="author-cjk-bib"/>
+                <text macro="year"/>
+                <text variable="title" prefix="《" suffix="》"/>
+                <text macro="cjk-publisher"/>
+                <text variable="edition"/>
+                <text variable="note"/>
+              </group>
+            </else>
+          </choose>
+        </if>
+        <else>
+          <choose>
+            <if type="article-journal article-magazine" match="any">
+              <group delimiter=". " suffix=".">
+                <text macro="author-en-bib"/>
+                <text macro="year"/>
+                <text variable="title" quotes="true"/>
+                <group delimiter=" "><text variable="container-title" font-style="italic"/><text variable="volume"/><text variable="issue" prefix="(" suffix="): "/><text variable="page"/></group>
+              </group>
+            </if>
+            <else-if type="chapter">
+              <group delimiter=". " suffix=".">
+                <text macro="author-en-bib"/>
+                <text macro="year"/>
+                <text variable="title" quotes="true"/>
+                <group delimiter=""><text value="In "/><names variable="editor"><name and="text" delimiter=", "/></names><text value=", ed., "/><text variable="container-title" font-style="italic"/><text variable="publisher-place" prefix=", " suffix=": "/><text variable="publisher"/></group>
+                <text variable="page" prefix="pp. "/>
+              </group>
+            </else-if>
+            <else-if type="thesis">
+              <group delimiter=". " suffix=".">
+                <text macro="author-en-bib"/>
+                <text macro="year"/>
+                <text variable="title" quotes="true"/>
+                <group delimiter=""><text variable="genre" suffix=", "/><text variable="publisher"/></group>
+              </group>
+            </else-if>
+            <else-if type="webpage post-weblog" match="any">
+              <group delimiter=". " suffix=".">
+                <text macro="author-en-bib"/>
+                <text variable="title" quotes="true"/>
+                <text variable="URL"/>
+                <date variable="accessed" prefix="accessed "><date-part name="month" suffix=" "/><date-part name="day" suffix=", "/><date-part name="year"/></date>
+              </group>
+            </else-if>
+            <else>
+              <group delimiter=". " suffix=".">
+                <text macro="author-en-bib"/>
+                <text macro="year"/>
+                <text variable="title" font-style="italic"/>
+                <group delimiter=""><text variable="publisher-place" suffix=": "/><text variable="publisher"/></group>
+              </group>
+            </else>
+          </choose>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
