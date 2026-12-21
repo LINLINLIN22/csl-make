@@ -1,5 +1,6 @@
 ---
 title: "《臺灣史研究》撰稿格式"
+date: "2026-12-21"
 bibliography: ref.bib
 csl: tw-history-research.csl
 nocite: |

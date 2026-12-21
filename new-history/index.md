@@ -1,5 +1,6 @@
 ---
 title: "《新史學》撰稿格式"
+date: "2026-12-25"
 bibliography: ref.bib
 csl: new-history.csl
 nocite: |
