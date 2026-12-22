@@ -200,6 +200,35 @@ nocite: |
 | `pages` | 頁碼 | `page` |
 | `url`、`urldate` | 網址、擷取日期 | `URL`、`accessed` |
 
+### 頁下注與引用位置（locator）
+
+頁碼是引用位置，不是所有文獻都應再寫入書目欄位 `pages`。BibTeX／Pandoc 的 `pages` 主要描述書目中的頁碼範圍；某次引用的卷、頁或其他位置應在 Markdown citation 的 locator 表示，例如 `[@du1984qingdai, 38-45]`。
+
+locator 的格式需依文獻類型判斷：
+
+| 文獻類型 | Markdown citation 範例 | 頁下注處理 |
+|---|---|---|
+| 一般中日文專書 | `[@du1984qingdai, 38-45]` | 樣式通常自行加入「頁」，不必在 locator 重複寫「頁」 |
+| 西文專書／論文 | `[@smith2021history, 102-103]` | 樣式依西文格式輸出 locator |
+| 中日文期刊論文 | `[@huang2003zhongguo, 157-158]` | 樣式通常自行加入「頁」 |
+| 有版本註記的影印／原版古籍 | `[@wang1972shiqi, 卷 12，頁 1。]` | 因古籍需完整表示卷、頁，locator 應自行寫「卷／頁」及句號；不要只寫 `12, 1` |
+| 叢書古籍（`@incollection`／CSL `chapter`） | `[@yuan1983mengzhai, 卷 5，〈論史宅之奏〉，頁 11a。]` | locator 應自行表示卷、篇名與頁；出版項與 locator 的銜接以全形逗號為目標 |
+| 報紙 | `[@huazi1920aighu, 4]` | 報紙版次、日期與頁碼應以 BibTeX 的 `chapter`、日期欄位及 `pages` 維護；不要把版次誤當期刊卷期 |
+
+一般專書、期刊及西文資料可先以頁碼或頁碼範圍作 locator；古籍與叢書古籍則需保留格式所要求的完整名稱，不要讓 CSL 或 Pandoc 自動把逗號分隔的數字誤解成卷、頁。例如影印古籍應寫：
+
+```markdown
+王鳴盛《十七史商榷》可參考 [@wang1972shiqi, 卷 12，頁 1。]。
+```
+
+叢書古籍應寫完整卷、篇名與頁：
+
+```markdown
+袁甫《蒙齋集》可參考 [@yuan1983mengzhai, 卷 5，〈論史宅之奏〉，頁 11a。]。
+```
+
+若來源格式只需頁碼，仍建議同一頁碼放在同一次 locator，例如 `[@du1984qingdai, 38]`；不要只依書目中的 `pages` 推測引用位置。注意：本節列出的古籍／叢書古籍寫法是依《新史學》頁下注格式的完整 locator；實際輸出是否完全採用全形標點，可能受 Pandoc／citeproc、CSL locale 與目前樣式分支影響，維護時應以渲染結果核對。
+
 ### 中文專書
 
 中文文獻加上 `langid`，讓 CSL 選用中文格式：

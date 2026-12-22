@@ -240,6 +240,7 @@
   <ul class="collapse">
   <li><a href="#biblatex-文獻資料格式" id="toc-biblatex-文獻資料格式" class="nav-link" data-scroll-target="#biblatex-文獻資料格式">1. BibLaTeX 文獻資料格式</a>
   <ul class="collapse">
+  <li><a href="#頁下注與引用位置locator" id="toc-頁下注與引用位置locator" class="nav-link" data-scroll-target="#頁下注與引用位置locator">頁下注與引用位置（locator）</a></li>
   <li><a href="#中文專書" id="toc-中文專書" class="nav-link" data-scroll-target="#中文專書">中文專書</a></li>
   <li><a href="#西文專書" id="toc-西文專書" class="nav-link" data-scroll-target="#西文專書">西文專書</a></li>
   <li><a href="#期刊論文" id="toc-期刊論文" class="nav-link" data-scroll-target="#期刊論文">期刊論文</a></li>
@@ -534,104 +535,160 @@ The New York Public Library. <span>“History.”</span> <a href="http://www.nyp
 </tr>
 </tbody>
 </table>
+<section id="頁下注與引用位置locator" class="level3">
+<h3 class="anchored" data-anchor-id="頁下注與引用位置locator">頁下注與引用位置（locator）</h3>
+<p>頁碼是引用位置，不是所有文獻都應再寫入書目欄位 <code>pages</code>。BibTeX／Pandoc 的 <code>pages</code> 主要描述書目中的頁碼範圍；某次引用的卷、頁或其他位置應在 Markdown citation 的 locator 表示，例如 <code>[@du1984qingdai, 38-45]</code>。</p>
+<p>locator 的格式需依文獻類型判斷：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>文獻類型</th>
+<th>Markdown citation 範例</th>
+<th>頁下注處理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一般中日文專書</td>
+<td><code>[@du1984qingdai, 38-45]</code></td>
+<td>樣式通常自行加入「頁」，不必在 locator 重複寫「頁」</td>
+</tr>
+<tr class="even">
+<td>西文專書／論文</td>
+<td><code>[@smith2021history, 102-103]</code></td>
+<td>樣式依西文格式輸出 locator</td>
+</tr>
+<tr class="odd">
+<td>中日文期刊論文</td>
+<td><code>[@huang2003zhongguo, 157-158]</code></td>
+<td>樣式通常自行加入「頁」</td>
+</tr>
+<tr class="even">
+<td>有版本註記的影印／原版古籍</td>
+<td><code>[@wang1972shiqi, 卷 12，頁 1。]</code></td>
+<td>因古籍需完整表示卷、頁，locator 應自行寫「卷／頁」及句號；不要只寫 <code>12, 1</code></td>
+</tr>
+<tr class="odd">
+<td>叢書古籍（<code>@incollection</code>／CSL <code>chapter</code>）</td>
+<td><code>[@yuan1983mengzhai, 卷 5，〈論史宅之奏〉，頁 11a。]</code></td>
+<td>locator 應自行表示卷、篇名與頁；出版項與 locator 的銜接以全形逗號為目標</td>
+</tr>
+<tr class="even">
+<td>報紙</td>
+<td><code>[@huazi1920aighu, 4]</code></td>
+<td>報紙版次、日期與頁碼應以 BibTeX 的 <code>chapter</code>、日期欄位及 <code>pages</code> 維護；不要把版次誤當期刊卷期</td>
+</tr>
+</tbody>
+</table>
+<p>一般專書、期刊及西文資料可先以頁碼或頁碼範圍作 locator；古籍與叢書古籍則需保留格式所要求的完整名稱，不要讓 CSL 或 Pandoc 自動把逗號分隔的數字誤解成卷、頁。例如影印古籍應寫：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>王鳴盛《十七史商榷》可參考 <span class="co">[</span><span class="ot">@wang1972shiqi, 卷 12，頁 1。</span><span class="co">]</span>。</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>叢書古籍應寫完整卷、篇名與頁：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>袁甫《蒙齋集》可參考 <span class="co">[</span><span class="ot">@yuan1983mengzhai, 卷 5，〈論史宅之奏〉，頁 11a。</span><span class="co">]</span>。</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>若來源格式只需頁碼，仍建議同一頁碼放在同一次 locator，例如 <code>[@du1984qingdai, 38]</code>；不要只依書目中的 <code>pages</code> 推測引用位置。注意：本節列出的古籍／叢書古籍寫法是依《新史學》頁下注格式的完整 locator；實際輸出是否完全採用全形標點，可能受 Pandoc／citeproc、CSL locale 與目前樣式分支影響，維護時應以渲染結果核對。</p>
+</section>
 <section id="中文專書" class="level3">
 <h3 class="anchored" data-anchor-id="中文專書">中文專書</h3>
 <p>中文文獻加上 <code>langid</code>，讓 CSL 選用中文格式：</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">@book</span>{<span class="ot">du1984qingdai</span>,</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>    = {杜維運},</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>     = {清代史學與史家},</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {東大圖書公司},</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>   = {臺北},</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>      = {1984},</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>    = {zh}</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">@book</span>{<span class="ot">du1984qingdai</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>    = {杜維運},</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>     = {清代史學與史家},</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {東大圖書公司},</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>   = {臺北},</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>      = {1984},</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>    = {zh}</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="西文專書" class="level3">
 <h3 class="anchored" data-anchor-id="西文專書">西文專書</h3>
 <p>西文資料使用相同的書籍欄位；本樣式以「沒有 <code>language</code> 欄位」作為西文格式的判斷方式：</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">@book</span>{<span class="ot">smith2021history</span>,</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>    = {Smith, John},</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>     = {A History of Modern Analytics},</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {Academic Press},</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>   = {New York},</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>      = {2021}</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">@book</span>{<span class="ot">smith2021history</span>,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>    = {Smith, John},</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>     = {A History of Modern Analytics},</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {Academic Press},</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>   = {New York},</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>      = {2021}</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="期刊論文" class="level3">
 <h3 class="anchored" data-anchor-id="期刊論文">期刊論文</h3>
 <p><code>@article</code> 用於期刊論文。中文例子需加 <code>langid</code>；西文例子省略：</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">@article</span>{<span class="ot">huang2003zhongguo</span>,</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {黃一農},</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {中國科技史研究的新挑戰},</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">journaltitle</span> = {新史學},</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">volume</span>       = {14},</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">number</span>       = {4},</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">pages</span>        = {157-176},</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2003},</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>      = {臺北},</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>       = {zh}</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">@article</span>{<span class="ot">huang2003zhongguo</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {黃一農},</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {中國科技史研究的新挑戰},</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">journaltitle</span> = {新史學},</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">volume</span>       = {14},</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">number</span>       = {4},</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">pages</span>        = {157-176},</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2003},</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>      = {臺北},</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>       = {zh}</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>西文期刊論文可用相同欄位，例如 <code>author = {Johnson, Mary}</code>、<code>journaltitle = {Journal of Business Analytics}</code>、<code>volume = {15}</code>、<code>number = {3}</code>。</p>
 </section>
 <section id="古籍與叢書古籍" class="level3">
 <h3 class="anchored" data-anchor-id="古籍與叢書古籍">古籍與叢書古籍</h3>
 <p>有版本資訊的專書可用 <code>note</code> 註明版本：</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">@book</span>{<span class="ot">wang1972shiqi</span>,</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>    = {王鳴盛},</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>     = {十七史商榷},</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {樂天出版社},</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>   = {臺北},</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>      = {1972},</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span>      = {景印廣雅書局本},</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>    = {zh}</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">@book</span>{<span class="ot">wang1972shiqi</span>,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>    = {王鳴盛},</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>     = {十七史商榷},</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {樂天出版社},</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>   = {臺北},</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>      = {1972},</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span>      = {景印廣雅書局本},</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>    = {zh}</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>收錄於叢書的古籍可用 <code>@incollection</code>；<code>booktitle</code> 是叢書名，<code>volume</code> 是冊數：</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">@incollection</span>{<span class="ot">yuan1983mengzhai</span>,</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>    = {袁甫},</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>     = {蒙齋集},</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">booktitle</span> = {景印文淵閣四庫全書},</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">volume</span>    = {第1175冊},</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {臺灣商務印書館},</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>   = {臺北},</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>      = {1983},</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span>      = {據國立故宮博物院藏本影印},</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>    = {zh-TW}</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">@incollection</span>{<span class="ot">yuan1983mengzhai</span>,</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>    = {袁甫},</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>     = {蒙齋集},</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">booktitle</span> = {景印文淵閣四庫全書},</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">volume</span>    = {第1175冊},</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {臺灣商務印書館},</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">address</span>   = {臺北},</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>      = {1983},</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span>      = {據國立故宮博物院藏本影印},</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>    = {zh-TW}</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Pandoc 會將 <code>@incollection</code> 轉成 CSL <code>chapter</code> 類型。</p>
 </section>
 <section id="報紙" class="level3">
 <h3 class="anchored" data-anchor-id="報紙">報紙</h3>
 <p>使用 <code>@newsarticle</code>，不要用一般期刊論文的 <code>@article</code>。報紙版次放在 <code>chapter</code>，頁碼放在 <code>pages</code>：</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">@newsarticle{huazi1920aighu,</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">  title   = {挨戶勸填新規約},</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">  journal = {華字日報},</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">  address = {香港},</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">  year    = {1920},</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">  month   = {5},</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">  day     = {24},</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">  chapter = {3},</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">  pages   = {4},</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">  langid  = {zh}</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">@newsarticle{huazi1920aighu,</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">  title   = {挨戶勸填新規約},</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">  journal = {華字日報},</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">  address = {香港},</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">  year    = {1920},</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">  month   = {5},</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">  day     = {24},</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">  chapter = {3},</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">  pages   = {4},</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">  langid  = {zh}</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Pandoc 會將 <code>@newsarticle</code> 轉成 CSL <code>article-newspaper</code>、<code>chapter</code> 轉成 <code>chapter-number</code>、<code>pages</code> 轉成 <code>page</code>。本樣式會將其排成「第 3 張第 4 頁」；若來源資料本身已是 CSL 格式，也可提供 <code>section</code> 與 <code>page</code>。</p>
 </section>
 <section id="網路資料" class="level3">
 <h3 class="anchored" data-anchor-id="網路資料">網路資料</h3>
 <p>使用 <code>@online</code>，<code>urldate</code> 是擷取日期：</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">@online</span>{<span class="ot">zhang2012yuanmingyuan</span>,</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>  = {張恩蔭},</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>   = {《蓬壺春永》圓明園二十景彩繪圖源流考},</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>     = {http://www.yuanmingyuanpark.com/zy/yj4.htm},</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">urldate</span> = {2012-08-29},</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>  = {zh}</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="va">@online</span>{<span class="ot">zhang2012yuanmingyuan</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>  = {張恩蔭},</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>   = {《蓬壺春永》圓明園二十景彩繪圖源流考},</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>     = {http://www.yuanmingyuanpark.com/zy/yj4.htm},</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">urldate</span> = {2012-08-29},</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">langid</span>  = {zh}</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>英文機構作者需以雙層大括號保留為整體名稱；英文資料省略 <code>langid</code>：</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">@online</span>{<span class="ot">nypl2008history</span>,</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>  = {{The New York Public Library}},</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>   = {History},</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>     = {http://www.nypl.org/pr/history.cfm},</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">urldate</span> = {2008-12-22}</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="va">@online</span>{<span class="ot">nypl2008history</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>  = {{The New York Public Library}},</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>   = {History},</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>     = {http://www.nypl.org/pr/history.cfm},</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">urldate</span> = {2008-12-22}</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="csl-基本概念" class="level2">
